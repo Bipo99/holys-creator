@@ -328,9 +328,10 @@ export function createScene(canvas, { reduced }) {
       word.scale.set(ph * 2, ph, 1);
       word.position.y = viewH * 0.17;
     } else {
-      // wide: one bleeding row kept above the headline band
+      // wide: one row spanning the same side margins as the page copy (--pad)
       wordMat.map = texRow;
-      const pw = viewW * 1.06;
+      const pad = Math.min(Math.max(20, w * 0.04), 64);
+      const pw = (viewW * (1 - (2 * pad) / w)) / 0.96; // text fills 96% of the texture width
       word.scale.set(pw, pw / 4, 1);
       word.position.y = viewH * 0.19;
     }

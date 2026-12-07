@@ -253,7 +253,7 @@ main, .footer { position: relative; z-index: 1; }
 
 /* ---------- footer ---------- */
 .footer { padding: 5rem var(--pad) 2rem; border-top: 1px solid var(--line); overflow: hidden; }
-.footer-word { font-size: clamp(3rem, 13.5vw, 15rem); font-weight: 900; font-stretch: 125%; letter-spacing: -0.045em; line-height: 0.8; text-transform: uppercase; color: var(--ice-3); white-space: nowrap; margin-left: -0.04em; }
+.footer-word { font-size: calc((100vw - 2 * var(--pad)) / 10.48); font-weight: 900; font-stretch: 125%; letter-spacing: -0.045em; line-height: 0.8; text-transform: uppercase; color: var(--ice-3); white-space: nowrap; }
 .footer-row { margin-top: 3rem; display: flex; flex-wrap: wrap; gap: 1rem 2.5rem; justify-content: space-between; color: var(--frost-dim); font-size: 0.875rem; }
 .footer-row ul { display: flex; gap: 1.5rem; }
 .footer-row a { text-decoration: none; color: var(--frost); }
