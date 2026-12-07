@@ -32,3 +32,49 @@ export function renderBoard(root, { posts, role, onOpen, emptyText }) {
     </section>`).join('')}</div>`;
   root.querySelectorAll('.card').forEach((b) => b.addEventListener('click', () => onOpen(b.dataset.id)));
 }
+
+/** Loads posts, keeps them live (realtime + reload when the tab comes back). Returns a cleanup. */
+export function mountBoard(root, { api, session, navigate }) {
+  const role = session.profile.role;
+  let clientFilter = sessionStorage.getItem('hc-area-filter') || '';
+  let alive = true;
+  const shell = document.createElement('div');
+  root.replaceChildren(shell);
+
+  async function load() {
+    try {
+      const [posts, clients] = await Promise.all([
+        api.listPosts(clientFilter ? { clientId: clientFilter } : {}),
+        role === 'staff' ? api.listClients() : Promise.resolve([]),
+      ]);
+      if (!alive) return;
+      const bar = role === 'staff' ? `<div class="toolbar">
+        <label class="sr" for="cf">Cliente</label>
+        <select id="cf" class="select"><option value="">Tutti i clienti</option>${clients.map((c) => `<option value="${esc(c.id)}"${c.id === clientFilter ? ' selected' : ''}>${esc(c.name)}</option>`).join('')}</select>
+        <a class="btn btn-solid" href="#/nuovo">Nuovo post</a>
+      </div>` : '';
+      const area = document.createElement('div');
+      renderBoard(area, {
+        posts, role, onOpen: (id) => navigate(`#/post/${id}`),
+        emptyText: role === 'staff' && !clients.length ? 'Nessun cliente ancora. Crea il primo da Clienti.' : undefined,
+      });
+      shell.innerHTML = `<header class="page-head"><h1>${role === 'staff' ? 'Tutti i post' : 'I tuoi contenuti'}</h1>${bar}</header>`;
+      shell.append(area);
+      shell.querySelector('#cf')?.addEventListener('change', (e) => {
+        clientFilter = e.target.value;
+        sessionStorage.setItem('hc-area-filter', clientFilter);
+        load();
+      });
+    } catch (e) {
+      if (alive) shell.innerHTML = `<p class="error-box">${esc(e.message)} <button class="linkbtn" id="retry">Riprova</button></p>`;
+      shell.querySelector('#retry')?.addEventListener('click', load);
+    }
+  }
+  let t;
+  const soon = () => { clearTimeout(t); t = setTimeout(load, 150); };
+  const off = api.subscribe(soon);
+  const onVis = () => { if (document.visibilityState === 'visible') load(); };
+  document.addEventListener('visibilitychange', onVis);
+  load();
+  return () => { alive = false; off(); document.removeEventListener('visibilitychange', onVis); clearTimeout(t); };
+}
