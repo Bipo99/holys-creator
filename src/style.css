@@ -95,6 +95,10 @@ main, .footer { position: relative; z-index: 1; }
 .nav-links { display: flex; gap: 2rem; }
 .nav-links a { font-size: 0.9rem; color: var(--frost); text-decoration: none; transition: color 0.25s; }
 .nav-links a:hover { color: var(--glacier); }
+.nav-actions { display: flex; align-items: center; gap: 1.25rem; }
+.cta-more { margin-left: -0.28em; }
+.nav-area { font-size: 0.9rem; color: var(--frost); text-decoration: none; white-space: nowrap; transition: color 0.25s; }
+.nav-area:hover { color: var(--glacier); }
 
 /* ---------- HUD ---------- */
 .hud { position: fixed; inset: 0; z-index: 2; pointer-events: none; font: 400 0.6875rem/1 var(--mono); letter-spacing: 0.08em; color: var(--frost-dim); transition: opacity 0.5s; }
@@ -283,6 +287,12 @@ main, .footer { position: relative; z-index: 1; }
   .brand { gap: 0.5rem; }
   .nav { gap: 0.75rem; }
   .nav .btn-sm { padding: 0 0.9rem; font-size: 0.8125rem; }
+  .nav-actions { gap: 0.75rem; }
+  .nav-area { font-size: 0.8125rem; }
+}
+@media (max-width: 480px) {
+  .cta-more { display: none; }
+  .nav { gap: 0.5rem; }
   .hero { padding: 0 var(--pad) 3rem; min-height: auto; display: block; }
   .hero-copy { padding-top: 62svh; }
   .hero h1 { font-size: clamp(2.5rem, 11vw, 3.4rem); }
