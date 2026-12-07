@@ -18,11 +18,13 @@ meno avanti e indietro su WhatsApp/email.
 - Il cliente vede l'anteprima (immagini/video + testo del post), commenta, e in fase *In revisione*
   sceglie **Approvo** o **Chiedi modifiche**. Il post non va avanti senza il suo ok.
 - L'agenzia ha un suo spazio nella stessa area per gestire clienti, post, bozze, fasi e risposte.
+- **Due notifiche email** (decise con l'utente): al cliente quando un post entra in `in_revisione`; allo staff
+  quando il cliente approva o chiede modifiche.
 
 ## Non-obiettivi (v1)
 
 - Metriche/insights dei social, collegamento agli account social, pubblicazione automatica.
-- Notifiche email/push (possibile v2; vedi "Lasciato aperto").
+- Notifiche push e notifiche email diverse dalle due previste sotto.
 - Registrazione pubblica: gli account li crea solo l'agenzia.
 - Pagamenti, fatture, contratti.
 
@@ -51,6 +53,7 @@ Scartata come area vera (utile solo come anteprima): demo solo-browser con dati 
 - Il cliente può **commentare**, **approvare** e **chiedere modifiche**; l'approvazione è esplicita e blocca
   l'avanzamento.
 - Backend: **Supabase**.
+- Notifiche email in v1: solo le due elencate negli obiettivi.
 
 ## Design (proposte mie, marcate come tali)
 
@@ -128,8 +131,15 @@ Testi tutti in italiano.
   chiamante sia staff e poi chiama l'Admin API di Supabase. *(Mia scelta, alternativa: lo staff invita dalla
   dashboard Supabase, zero codice server.)*
 - Primo account staff creato a mano dalla dashboard Supabase.
+- **Notifiche** (*mia scelta tecnica*): Database Webhook di Supabase su inserimento in `post_events`
+  (tipi `stage_change` verso `in_revisione`, `approved`, `changes_requested`) → Vercel Function `/api/notify`
+  (verifica un segreto condiviso) → invio con **Resend** (piano gratuito 3.000 email/mese). Email in italiano,
+  stile del brand, con link diretto al post. Destinatari: tutti gli utenti del cliente / tutti gli staff.
+  Serve un account Resend e la verifica di un dominio mittente; finché manca, la funzione registra l'invio
+  nei log senza fallire.
 
 ## Vincoli
+- Account Resend + dominio mittente verificato per le email.
 - Account Supabase da creare (o accesso a uno esistente) prima che l'area funzioni davvero.
 - Piano gratuito Supabase: 1 GB storage, 50k utenti attivi; i video pesano → limite upload per file
   (*mia scelta:* 50 MB, formati jpg/png/webp/mp4/mov).
@@ -142,6 +152,5 @@ Testi tutti in italiano.
 - Strategia di test (almeno test delle policy RLS: un client non legge dati di un altro).
 
 ## Lasciato aperto (v2)
-- Notifiche email al cliente quando un post entra in revisione, e allo staff quando arriva un'approvazione o
-  una richiesta di modifiche.
+- Altre notifiche (nuovo commento, riepiloghi), preferenze di notifica per utente.
 - Scadenza per l'approvazione / promemoria.
