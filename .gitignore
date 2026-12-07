@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.impeccable/review/
+.impeccable/config.local.json
+.DS_Store
+*.log
+.env*
+.vercel
+.impeccable/hook.cache.json

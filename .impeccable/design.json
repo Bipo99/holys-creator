@@ -1,0 +1,221 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-07T15:00:00+01:00",
+  "title": "Design System: Holys Creator",
+  "extensions": {
+    "colorMeta": {
+      "ice-0": { "role": "neutral", "displayName": "Ice 0, Abyss", "canonical": "oklch(12.6% 0.010 241)", "tonalRamp": ["#080c0f", "#21262a", "#3d4347", "#5c6267", "#7d8388", "#a0a6ab", "#c3cacf", "#e9eff5"] },
+      "ice-1": { "role": "neutral", "displayName": "Ice 1, Deep Ice", "canonical": "oklch(18.1% 0.020 242)", "tonalRamp": ["#050c13", "#1d262e", "#39434c", "#58636c", "#78848d", "#9ba7b1", "#bfcbd5", "#e4f0fb"] },
+      "ice-2": { "role": "neutral", "displayName": "Ice 2, Shelf Ice", "canonical": "oklch(23.9% 0.028 238)", "tonalRamp": ["#020d16", "#182731", "#34444f", "#536470", "#738592", "#96a8b5", "#b9ccda", "#def2ff"] },
+      "ice-3": { "role": "neutral", "displayName": "Ice 3, Pack Ice", "canonical": "oklch(30.3% 0.038 240)", "tonalRamp": ["#000d1a", "#132736", "#2f4555", "#4e6475", "#6e8698", "#90a9bb", "#b4cde0", "#d9f3ff"] },
+      "glacier": { "role": "primary", "displayName": "Glacier White", "canonical": "oklch(96.1% 0.012 223)", "tonalRamp": ["#060c0f", "#1f2629", "#3b4347", "#5a6366", "#7b8488", "#9da7ab", "#c1cbcf", "#e6f0f4"] },
+      "frost": { "role": "secondary", "displayName": "Frost Blue", "canonical": "oklch(79.6% 0.046 226)", "tonalRamp": ["#000e1a", "#052936", "#254755", "#456775", "#658897", "#87acbb", "#abd0e0", "#cff6ff"] },
+      "frost-dim": { "role": "secondary", "displayName": "Dim Frost", "canonical": "oklch(68.4% 0.043 229)", "tonalRamp": ["#000e19", "#0a2936", "#294654", "#486675", "#688897", "#8aabbb", "#aecfe0", "#d2f5ff"] },
+      "cyan": { "role": "tertiary", "displayName": "Signal Cyan", "canonical": "oklch(87.2% 0.090 221)", "tonalRamp": ["#000f25", "#002d43", "#004c63", "#016c85", "#388ea8", "#5eb2cd", "#83d7f3", "#a9fdff"] },
+      "hairline": { "role": "neutral", "displayName": "Hairline", "canonical": "rgba(158, 195, 211, 0.18)" },
+      "hairline-strong": { "role": "neutral", "displayName": "Hairline Strong", "canonical": "rgba(158, 195, 211, 0.36)" },
+      "placeholder": { "role": "neutral", "displayName": "Placeholder", "canonical": "#6f8e9d" },
+      "alert-coral": { "role": "error", "displayName": "Alert Coral", "canonical": "oklch(79.2% 0.121 31)", "tonalRamp": ["#2e0000", "#510000", "#752012", "#9a4233", "#c06453", "#e78775", "#ffab98", "#ffd0bc"] },
+      "alert-coral-soft": { "role": "error", "displayName": "Alert Coral Soft", "canonical": "#ffb4a6" }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "Hero H1 and contact headline; font-stretch 116%." },
+      "headline": { "displayName": "Headline", "purpose": "Section headings, chapter claims, audience lead; font-stretch 112-114%, capped 14-16ch." },
+      "manifesto": { "displayName": "Manifesto", "purpose": "The single scroll-lit statement, max 20ch; unlit words at 0.16 opacity." },
+      "title": { "displayName": "Title", "purpose": "Method step titles; smaller variants for work titles (1.3rem) and picker title (1.15rem, 700)." },
+      "body": { "displayName": "Body", "purpose": "Running text at normal width; secondary paragraphs in frost." },
+      "lede": { "displayName": "Lede", "purpose": "Hero offer line, max 34rem, frost." },
+      "label": { "displayName": "Label", "purpose": "Button and segmented-tab text; font-stretch 108%." },
+      "readout": { "displayName": "Readout", "purpose": "JetBrains Mono HUD values, uppercase meta notes and demo tags only." },
+      "wordmark": { "displayName": "Wordmark", "purpose": "Footer engraving in ice-3 and the WebGL wordmark texture; font-stretch 125%." }
+    },
+    "shadows": [
+      { "name": "signal-glow", "value": "0 6px 24px -10px rgba(143, 227, 255, 0.5)", "purpose": "Under the solid button at rest." },
+      { "name": "signal-glow-hover", "value": "0 10px 34px -10px rgba(143, 227, 255, 0.75)", "purpose": "Solid button hover." },
+      { "name": "panel-drop", "value": "0 30px 60px -30px rgba(0, 0, 0, 0.8)", "purpose": "Hero call picker panel." },
+      { "name": "form-drop", "value": "0 40px 80px -40px rgba(0, 0, 0, 0.9)", "purpose": "Contact form panel." },
+      { "name": "legibility-halo", "value": "text-shadow: 0 2px 30px rgba(4, 7, 10, 0.6)", "purpose": "Headlines over the 3D stage (0.7 alpha on contact h2; 0 1px 18px 0.9 alpha on contact copy)." },
+      { "name": "frost-blur-nav", "value": "backdrop-filter: blur(18px) saturate(1.3); background: rgba(4, 7, 10, 0.62)", "purpose": "Nav after 40px scroll." },
+      { "name": "frost-blur-panel", "value": "backdrop-filter: blur(22px) saturate(1.4)", "purpose": "Call picker (contact form uses blur(24px) saturate(1.3))." }
+    ],
+    "motion": [
+      { "name": "ease-expo-out", "value": "cubic-bezier(0.16, 1, 0.3, 1)", "purpose": "Every transform, reveal and filter transition." },
+      { "name": "duration-color", "value": "0.25s-0.3s", "purpose": "Colour and border changes on links, chips, fields." },
+      { "name": "duration-transform", "value": "0.4s", "purpose": "Button lift, icon nudge, glow." },
+      { "name": "duration-chapter", "value": "0.7s opacity/filter, 0.9s translate", "purpose": "Service chapter swap: blur(8px) to 0, 4% vertical settle." },
+      { "name": "duration-intro", "value": "1.2s opacity/filter, 1.4s transform; staggered 0, 0.12s, 0.24s", "purpose": "Hero H1, lede, picker enter from translateY(24px) and blur(10px)." },
+      { "name": "audience-swap", "value": "0.5s opacity/filter, 0.6s transform; 260ms swap", "purpose": "Segmented panel content: out to 10px rise and blur(6px), swap, back in." },
+      { "name": "manifesto-word", "value": "opacity 0.16 to 1, 0.5s", "purpose": "Words light with scroll progress." },
+      { "name": "scroll-cue", "value": "2.4s infinite, 4px bob", "purpose": "Hero scroll arrow." },
+      { "name": "scene-damping", "value": "exp damping: placement lambda 4.5, companions 6, rotation 3.5, pointer tilt 3, camera 2", "purpose": "All WebGL motion follows scroll and pointer through frame-rate-independent damping." },
+      { "name": "scene-idle", "value": "spin 0.18 rad/s sine (amplitude 0.35 rad), float 0.04 at 0.8 rad/s, posts orbit 0.22 rad/s", "purpose": "Ambient life on the H; disabled under prefers-reduced-motion (damping lambda raised to 30)." }
+    ],
+    "breakpoints": [
+      { "name": "tablet", "value": "1080px" },
+      { "name": "mobile", "value": "760px" }
+    ],
+    "materials": {
+      "glass-h": {
+        "type": "MeshPhysicalMaterial",
+        "color": "#f2fbff",
+        "metalness": 0,
+        "roughness": 0.04,
+        "transmission": 1,
+        "thickness": 1.35,
+        "ior": 1.52,
+        "dispersion": 6,
+        "attenuationColor": "#a6dcf2",
+        "attenuationDistance": 2.2,
+        "clearcoat": 1,
+        "clearcoatRoughness": 0.03,
+        "specularIntensity": 1,
+        "envMapIntensity": 1.4,
+        "geometry": "Extruded H outline (rising crossbar), depth 0.46, bevelThickness 0.12, bevelSize 0.085, bevelSegments 8",
+        "purpose": "The monogram; the only source of hue via chromatic dispersion."
+      },
+      "ice-bars": {
+        "type": "MeshPhysicalMaterial",
+        "color": "#e2f5ff",
+        "metalness": 0,
+        "roughness": 0.14,
+        "transmission": 1,
+        "thickness": 0.35,
+        "ior": 1.31,
+        "attenuationColor": "#9fd8ee",
+        "attenuationDistance": 2.5,
+        "clearcoat": 1,
+        "emissive": "#2a6f8c",
+        "emissiveIntensity": 0.55,
+        "purpose": "Ads chapter companion: 15 instanced ice bars (IOR of water ice), labelled as demo data."
+      },
+      "wireframe": { "color": "#8fe3ff", "blending": "additive", "maxOpacity": 0.9, "edgeThresholdDeg": 20, "purpose": "Siti & 3D chapter skin; four stacked scaled copies fake a thicker line." },
+      "construction-lines": { "color": "#9ec3d3", "maxOpacity": 0.5, "purpose": "Branding chapter: three circles, axes, diagonals and monogram guides." },
+      "floor-grid": { "centerColor": "#8fe3ff", "gridColor": "#2a4655", "size": 14, "divisions": 28, "maxOpacity": 0.5 },
+      "frost-particles": { "color": "#cfe9f4", "size": 0.022, "opacity": 0.55, "count": "600 desktop / 260 mobile" },
+      "wordmark-plane": { "texture": "Archivo 900 expanded, #eaf4f8, single row (wide) or stacked HOLYS / CREATOR (aspect < 0.9)", "alphaTest": 0.5, "z": -2.6, "purpose": "Opaque cutout so the transmission pass refracts it; fades by tinting toward black." },
+      "halo-plane": { "gradient": ["#8fd2ec", "#3f8cad 18%", "#123447 45%", "#071118 75%", "#04070a"], "stripLights": "two vertical glacier bars at 0.5 and 0.35 alpha", "z": -3.4, "purpose": "Luminous ground for the glass to bend." }
+    },
+    "scene": {
+      "renderer": { "toneMapping": "ACESFilmic", "exposure": 1.05, "clearColor": "#04070a", "pixelRatioCap": "1.75 desktop / 1.5 mobile" },
+      "environment": { "source": "RoomEnvironment via PMREM (sigma 0.03)", "intensity": 0.9 },
+      "camera": { "fov": 35, "z": 6.2, "pointerParallax": "x 0.12, y 0.08" },
+      "lights": [
+        { "name": "key", "type": "directional", "color": "#dff4ff", "intensity": 2.2, "position": [3, 4, 5] },
+        { "name": "rim", "type": "directional", "color": "#7fc8ff", "intensity": 2.5, "position": [-4, -1, -3] }
+      ],
+      "performance": "Renderer pauses while a solid section covers the viewport."
+    }
+  },
+  "components": [
+    {
+      "name": "Solid Button",
+      "kind": "button",
+      "refersTo": "button-solid",
+      "description": "The single primary action style: glacier pill with a cyan glow and optional arrow.",
+      "html": "<button class=\"ds-btn-solid\">Prenota una call <svg class=\"ds-ico\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M5 12h14M13 6l6 6-6 6\"/></svg></button>",
+      "css": ".ds-btn-solid { display: inline-flex; align-items: center; gap: 0.55em; height: 3rem; padding: 0 1.4rem; border-radius: 999px; border: 1px solid transparent; background: #eaf4f8; color: #04070a; font: 600 0.95rem/1 'Archivo Variable', 'Archivo', system-ui, sans-serif; font-stretch: 108%; letter-spacing: -0.005em; cursor: pointer; box-shadow: 0 6px 24px -10px rgba(143, 227, 255, 0.5); transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.3s, box-shadow 0.4s cubic-bezier(0.16, 1, 0.3, 1); } .ds-ico { width: 1.1em; height: 1.1em; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1); } .ds-btn-solid:hover { background: #fff; transform: translateY(-1px); box-shadow: 0 10px 34px -10px rgba(143, 227, 255, 0.75); } .ds-btn-solid:hover .ds-ico { transform: translateX(3px); } .ds-btn-solid:active { transform: translateY(0) scale(0.98); } .ds-btn-solid:focus-visible { outline: 2px solid #8fe3ff; outline-offset: 3px; } .ds-btn-solid:disabled { background: #1c3140; color: #7f9faf; box-shadow: none; cursor: progress; }"
+    },
+    {
+      "name": "Choice Chip",
+      "kind": "chip",
+      "refersTo": "chip",
+      "description": "Radio or checkbox chip for day, time slot and service choices; checked inverts to glacier.",
+      "html": "<div class=\"ds-chips\"><label class=\"ds-chip\"><input type=\"radio\" name=\"ds-day\" checked><span><small>Mar</small>8</span></label><label class=\"ds-chip\"><input type=\"radio\" name=\"ds-day\"><span><small>Mer</small>9</span></label><label class=\"ds-chip\"><input type=\"radio\" name=\"ds-day\"><span>Pomeriggio</span></label></div>",
+      "css": ".ds-chips { display: flex; flex-wrap: wrap; gap: 0.45rem; background: #0a131a; padding: 1rem; } .ds-chip { position: relative; cursor: pointer; } .ds-chip input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; } .ds-chip span { display: inline-flex; align-items: center; height: 2.5rem; padding: 0 0.95rem; border-radius: 999px; border: 1px solid rgba(158, 195, 211, 0.36); color: #eaf4f8; font: 400 0.875rem 'Archivo Variable', 'Archivo', sans-serif; font-variant-numeric: tabular-nums; transition: background-color 0.25s, border-color 0.25s, color 0.25s; } .ds-chip span small { color: #7f9faf; margin-right: 0.35em; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.04em; } .ds-chip:hover span { border-color: #9ec3d3; } .ds-chip input:checked + span { background: #eaf4f8; border-color: #eaf4f8; color: #04070a; } .ds-chip input:checked + span small { color: #1c3140; } .ds-chip input:focus-visible + span { outline: 2px solid #8fe3ff; outline-offset: 2px; }"
+    },
+    {
+      "name": "Segmented Switch",
+      "kind": "custom",
+      "refersTo": "segmented-tab",
+      "description": "Pill tablist for choosing an audience profile; the selected tab inverts.",
+      "html": "<div class=\"ds-seg\" role=\"tablist\"><button role=\"tab\" aria-selected=\"true\">Attività e PMI</button><button role=\"tab\" aria-selected=\"false\">Brand premium</button><button role=\"tab\" aria-selected=\"false\">Startup</button></div>",
+      "css": ".ds-seg { display: inline-flex; gap: 0.2rem; padding: 0.3rem; border-radius: 999px; border: 1px solid rgba(158, 195, 211, 0.36); background: rgba(18, 33, 43, 0.5); } .ds-seg button { height: 2.75rem; padding: 0 1.25rem; border-radius: 999px; border: 0; background: transparent; color: #9ec3d3; font: 600 0.9375rem/1 'Archivo Variable', 'Archivo', sans-serif; font-stretch: 108%; cursor: pointer; transition: background-color 0.35s cubic-bezier(0.16, 1, 0.3, 1), color 0.3s; } .ds-seg button:hover { color: #eaf4f8; } .ds-seg button[aria-selected='true'] { background: #eaf4f8; color: #04070a; } .ds-seg button:focus-visible { outline: 2px solid #8fe3ff; outline-offset: 3px; }"
+    },
+    {
+      "name": "Text Field",
+      "kind": "input",
+      "refersTo": "field",
+      "description": "Labelled input on a dark translucent fill; focus turns the border cyan.",
+      "html": "<label class=\"ds-field\"><span>Email</span><input type=\"email\" placeholder=\"nome@azienda.it\"></label>",
+      "css": ".ds-field { display: grid; gap: 0.55rem; padding: 1rem; background: #0a131a; } .ds-field span { font: 400 0.8125rem 'Archivo Variable', 'Archivo', sans-serif; color: #9ec3d3; } .ds-field input { width: 100%; padding: 0.8rem 1rem; border-radius: 0.8rem; border: 1px solid rgba(158, 195, 211, 0.36); background: rgba(4, 7, 10, 0.55); color: #eaf4f8; font: 400 1rem/1.4 'Archivo Variable', 'Archivo', sans-serif; caret-color: #8fe3ff; transition: border-color 0.25s, background-color 0.25s; } .ds-field input::placeholder { color: #6f8e9d; } .ds-field input:hover { border-color: #7f9faf; } .ds-field input:focus { outline: none; border-color: #8fe3ff; background: rgba(4, 7, 10, 0.8); } .ds-field input[aria-invalid='true'] { border-color: #ff9d8a; }"
+    },
+    {
+      "name": "Navigation Bar",
+      "kind": "nav",
+      "refersTo": "nav-link",
+      "description": "Fixed top bar: monogram + wordmark, frost links, small solid call button; frosts over on scroll.",
+      "html": "<header class=\"ds-nav\"><a class=\"ds-brand\" href=\"#\"><svg viewBox=\"-0.9 -1.1 1.8 2.2\" aria-hidden=\"true\"><polygon points=\"-0.8,1 -0.3,1 -0.3,0.22 0.3,0.06 0.3,1 0.8,1 0.8,-1 0.3,-1 0.3,-0.3 -0.3,-0.14 -0.3,-1 -0.8,-1\"/></svg><span>Holys<em>Creator</em></span></a><nav><a href=\"#\">Servizi</a><a href=\"#\">Metodo</a><a href=\"#\">Per chi</a><a href=\"#\">Lavori</a></nav><a class=\"ds-nav-cta\" href=\"#\">Prenota una call</a></header>",
+      "css": ".ds-nav { display: flex; align-items: center; justify-content: space-between; gap: 2rem; padding: 1rem 2rem; background: rgba(4, 7, 10, 0.62); backdrop-filter: blur(18px) saturate(1.3); border-bottom: 1px solid rgba(158, 195, 211, 0.18); font-family: 'Archivo Variable', 'Archivo', sans-serif; } .ds-brand { display: inline-flex; align-items: center; gap: 0.65rem; color: #eaf4f8; text-decoration: none; } .ds-brand svg { width: 1.35rem; height: 1.6rem; fill: #eaf4f8; } .ds-brand span { font-weight: 800; font-stretch: 118%; letter-spacing: -0.02em; font-size: 1.05rem; text-transform: uppercase; } .ds-brand em { font-style: normal; font-weight: 400; color: #9ec3d3; margin-left: 0.35em; } .ds-nav nav { display: flex; gap: 2rem; } .ds-nav nav a { font-size: 0.9rem; color: #9ec3d3; text-decoration: none; transition: color 0.25s; } .ds-nav nav a:hover { color: #eaf4f8; } .ds-nav a:focus-visible { outline: 2px solid #8fe3ff; outline-offset: 3px; border-radius: 6px; } .ds-nav-cta { display: inline-flex; align-items: center; height: 2.5rem; padding: 0 1.1rem; border-radius: 999px; background: #eaf4f8; color: #04070a !important; font: 600 0.875rem/1 'Archivo Variable', 'Archivo', sans-serif; font-stretch: 108%; text-decoration: none; box-shadow: 0 6px 24px -10px rgba(143, 227, 255, 0.5); }"
+    },
+    {
+      "name": "Frost Panel (Call Picker)",
+      "kind": "card",
+      "refersTo": "frost-panel",
+      "description": "Translucent frosted panel reserved for forms; here the hero call picker.",
+      "html": "<form class=\"ds-panel\"><p class=\"ds-panel-title\">Prenota una call conoscitiva</p><p class=\"ds-panel-legend\">Fascia oraria</p><div class=\"ds-panel-row\"><span class=\"ds-pill is-on\">Mattina</span><span class=\"ds-pill\">Pomeriggio</span></div><div class=\"ds-panel-foot\"><small>Preferenza indicativa: l'orario lo confermiamo noi.</small><button type=\"button\">Continua</button></div></form>",
+      "css": ".ds-panel { width: min(100%, 25rem); padding: 1.4rem; border-radius: 1.4rem; background: rgba(10, 19, 26, 0.55); border: 1px solid rgba(158, 195, 211, 0.18); backdrop-filter: blur(22px) saturate(1.4); box-shadow: 0 30px 60px -30px rgba(0, 0, 0, 0.8); color: #eaf4f8; font-family: 'Archivo Variable', 'Archivo', sans-serif; } .ds-panel-title { margin: 0; font-weight: 700; font-stretch: 110%; font-size: 1.15rem; letter-spacing: -0.015em; } .ds-panel-legend { margin: 1.1rem 0 0.55rem; font-size: 0.8125rem; color: #9ec3d3; } .ds-panel-row { display: flex; gap: 0.45rem; } .ds-pill { display: inline-flex; align-items: center; height: 2.5rem; padding: 0 0.95rem; border-radius: 999px; border: 1px solid rgba(158, 195, 211, 0.36); font-size: 0.875rem; } .ds-pill.is-on { background: #eaf4f8; border-color: #eaf4f8; color: #04070a; } .ds-panel-foot { margin-top: 1.3rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; } .ds-panel-foot small { color: #7f9faf; font-size: 0.75rem; line-height: 1.35; max-width: 12rem; } .ds-panel-foot button { height: 3rem; padding: 0 1.4rem; border-radius: 999px; border: 0; background: #eaf4f8; color: #04070a; font: 600 0.95rem/1 'Archivo Variable', sans-serif; font-stretch: 108%; cursor: pointer; } .ds-panel-foot button:hover { background: #fff; } .ds-panel-foot button:focus-visible { outline: 2px solid #8fe3ff; outline-offset: 3px; }"
+    },
+    {
+      "name": "Tags (Deliverable + Demo)",
+      "kind": "chip",
+      "refersTo": "deliverable-tag",
+      "description": "Hairline pill for deliverables; mono demo tag labelling placeholder work.",
+      "html": "<div class=\"ds-tags\"><span class=\"ds-tag\">Strategia di marca</span><span class=\"ds-tag\">Brand book</span><span class=\"ds-demo\">Progetto dimostrativo</span></div>",
+      "css": ".ds-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; padding: 1rem; background: #04070a; } .ds-tag { padding: 0.45rem 0.85rem; border-radius: 999px; border: 1px solid rgba(158, 195, 211, 0.36); font: 400 0.875rem 'Archivo Variable', 'Archivo', sans-serif; color: #eaf4f8; } .ds-demo { padding: 0.4rem 0.55rem; border-radius: 999px; border: 1px solid rgba(158, 195, 211, 0.18); font: 400 0.625rem/1 'JetBrains Mono', ui-monospace, monospace; letter-spacing: 0.08em; text-transform: uppercase; color: #7f9faf; }"
+    },
+    {
+      "name": "Chapter Rail",
+      "kind": "custom",
+      "refersTo": "chapter-rail",
+      "description": "Four-step progress rail under the pinned service chapters; glacier fill scales with progress.",
+      "html": "<ol class=\"ds-rail\"><li><a href=\"#\"><span class=\"ds-bar\"><i style=\"--p:1\"></i></span>Branding</a></li><li><a href=\"#\" class=\"is-active\"><span class=\"ds-bar\"><i style=\"--p:0.45\"></i></span>Social &amp; content</a></li><li><a href=\"#\"><span class=\"ds-bar\"><i></i></span>Ads &amp; performance</a></li><li><a href=\"#\"><span class=\"ds-bar\"><i></i></span>Siti &amp; 3D</a></li></ol>",
+      "css": ".ds-rail { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; margin: 0; padding: 1.5rem; list-style: none; background: #04070a; } .ds-rail a { display: block; text-decoration: none; font: 400 0.8125rem 'Archivo Variable', 'Archivo', sans-serif; color: #7f9faf; transition: color 0.3s; } .ds-rail a:hover, .ds-rail a.is-active { color: #eaf4f8; } .ds-rail a:focus-visible { outline: 2px solid #8fe3ff; outline-offset: 3px; border-radius: 6px; } .ds-bar { display: block; height: 2px; margin-bottom: 0.7rem; background: rgba(158, 195, 211, 0.18); border-radius: 2px; overflow: hidden; } .ds-bar i { display: block; height: 100%; background: #eaf4f8; transform-origin: left; transform: scaleX(var(--p, 0)); }"
+    },
+    {
+      "name": "HUD Readout",
+      "kind": "custom",
+      "refersTo": "readout",
+      "description": "Mono instrument readout in a stage corner; live value brighter than its label.",
+      "html": "<span class=\"ds-hud\">H/01 · VETRO · IOR <b>1.52</b></span>",
+      "css": ".ds-hud { display: inline-block; padding: 1rem; background: #04070a; font: 400 0.6875rem/1 'JetBrains Mono', ui-monospace, monospace; letter-spacing: 0.08em; color: #7f9faf; } .ds-hud b { font-weight: 400; color: #9ec3d3; font-variant-numeric: tabular-nums; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Ice Product Launch",
+    "overview": "The agency is presented the way a hardware maker launches a device: one object on a black stage, giant type, scroll-pinned chapters. The object is the Holys Creator monogram, an H with a rising crossbar, rendered live in WebGL as optical glass. It sits in front of the HOLYS CREATOR wordmark and refracts it; through chromatic dispersion it is the only place colour enters the page. Everything around it is glacial: black-blue ground, glacier-white type, frost-blue secondary text, 1px frost hairlines and pill controls.\n\nDensity is low and theatrical. Headlines run very large in expanded, heavy Archivo; body copy stays in normal-width Archivo at a comfortable size. Small JetBrains Mono readouts in the stage corners (IOR, rotation, dispersion, scroll %) give the scene the feel of a measured instrument. Structure comes from hairline rules and whitespace, not containers: the only filled surfaces are the two frosted-glass panels that hold forms.\n\nThe page alternates between the transparent 3D stage (hero, manifesto, service chapters, contact) and solid ice sections (method, audience, works, footer) that cover the canvas. The HUD hides and the renderer pauses while a solid section fills the viewport.",
+    "keyCharacteristics": [
+      "One live glass object (the H monogram) carries all colour, through dispersion.",
+      "Black-blue ground at the edge of black (ice-0), with no gradients in the chrome apart from one ice-0 to ice-1 section fade.",
+      "Expanded heavy display type (weight 800 to 900, width 108 to 125%) with tight negative tracking.",
+      "Hairline frost rules for structure; pills for every control and tag.",
+      "Selection shown by inversion: glacier fill, ice-0 text.",
+      "Mono only for small instrument readouts and meta labels.",
+      "Blur-to-sharp reveal motion on a long expo-out ease."
+    ],
+    "rules": [
+      { "name": "The Dispersion-Only Colour Rule", "body": "Interface chrome stays within the ice, glacier, frost and cyan family. Saturated hue appears only where the glass refracts light in the WebGL scene; the one warm exception is alert coral for validation errors.", "section": "colors" },
+      { "name": "The Inversion Rule", "body": "Selected and primary states are shown by inverting to a glacier fill with ice-0 text: solid buttons, checked chips, the selected segment. There is no second accent for \"active\".", "section": "colors" },
+      { "name": "The Stretch-With-Scale Rule", "body": "The larger the type, the wider and tighter it runs: labels at width 108%, headlines 112 to 116%, the wordmark 125%, with tracking going from -0.005em down to -0.045em. Body text never stretches.", "section": "typography" },
+      { "name": "The Instrument Mono Rule", "body": "JetBrains Mono is for readouts and small meta labels only (0.625 to 0.75rem, tracked 0.06 to 0.08em). It never sets headlines, buttons or paragraphs.", "section": "typography" },
+      { "name": "The One Object Rule", "body": "The page has one dimensional object, the glass H, and its chapter companions (construction grid, orbiting posts, ice bars, wireframe). DOM elements never imitate 3D with bevels, hard shadows or faux-glass highlights; they get frost translucency at most.", "section": "elevation" },
+      { "name": "The Frost Panel Rule", "body": "Translucent frosted panels are reserved for interactive forms (call picker, contact form). Content never sits in cards.", "section": "elevation" }
+    ],
+    "dos": [
+      "Do keep the glass H as the only source of hue; let dispersion (glass dispersion 6, IOR 1.52) produce the colour.",
+      "Do show selection and primary action by inverting to a glacier fill with ice-0 text.",
+      "Do separate sections and groups with 1px hairlines (frost at 18% or 36%) instead of containers.",
+      "Do set headlines in Archivo 800 to 900 with the width axis at 108 to 125% and negative tracking; keep body at normal width.",
+      "Do reveal with opacity plus blur plus a small rise on cubic-bezier(0.16, 1, 0.3, 1), and switch off idle spin, float and drift under prefers-reduced-motion.",
+      "Do mark every placeholder project or demo data point with the mono demo tag or note.",
+      "Do keep text over the 3D stage legible with the ice-0 radial vignette or text-shadow halo."
+    ],
+    "donts": [
+      "Don't wrap content in cards or tile grids; frosted panels are only for forms.",
+      "Don't introduce decorative hues, gradients or a second accent in the interface; cyan is a signal for focus, caret and selection, never a fill.",
+      "Don't reuse the Holys Team yellow and black palette or its logo; Holys Creator is a separate identity.",
+      "Don't set headlines, buttons or paragraphs in JetBrains Mono.",
+      "Don't give DOM elements hard, offset or bevelled shadows; depth belongs to the WebGL object.",
+      "Don't square off controls; buttons, chips, tabs and tags are always full pills."
+    ]
+  }
+}

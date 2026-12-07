@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Holys Creator — Studio di marketing</title>
+  <meta name="description" content="Holys Creator: branding, social e contenuti, advertising e siti 3D sotto un'unica regia. Prenota una call conoscitiva." />
+  <meta name="theme-color" content="#04070a" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+</head>
+<body>
+  <a class="skip" href="#main">Vai al contenuto</a>
+  <canvas id="stage" aria-hidden="true"></canvas>
+
+  <header class="nav" id="top">
+    <a class="brand" href="#top" aria-label="Holys Creator, torna all'inizio">
+      <svg class="brand-mark" viewBox="-0.9 -1.1 1.8 2.2" aria-hidden="true"><polygon points="-0.8,1 -0.3,1 -0.3,0.22 0.3,0.06 0.3,1 0.8,1 0.8,-1 0.3,-1 0.3,-0.3 -0.3,-0.14 -0.3,-1 -0.8,-1" /></svg>
+      <span class="brand-word">Holys<span>Creator</span></span>
+    </a>
+    <nav aria-label="Sezioni">
+      <ul class="nav-links">
+        <li><a href="#servizi">Servizi</a></li>
+        <li><a href="#metodo">Metodo</a></li>
+        <li><a href="#per-chi">Per chi</a></li>
+        <li><a href="#lavori">Lavori</a></li>
+      </ul>
+    </nav>
+    <a class="btn btn-solid btn-sm" href="#contatto">Prenota una call</a>
+  </header>
+
+  <div class="hud" aria-hidden="true">
+    <span class="hud-tl">H/01 · VETRO · IOR <b data-ro="ior">1.52</b></span>
+    <span class="hud-bl">ROT <b data-ro="rot">000</b>° · DISP <b data-ro="disp">6.0</b></span>
+    <span class="hud-br">SCROLL <b data-ro="scroll">000</b>%</span>
+  </div>
+
+  <main id="main">
+    <!-- HERO -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <h1 id="hero-title">Il tuo brand,<br />in ogni luce.</h1>
+        <p class="lede">Holys Creator è lo studio di marketing che cura identità, contenuti, advertising e siti 3D sotto un'unica regia. Dalla prima idea all'ultimo clic.</p>
+      </div>
+
+      <form class="picker" id="picker" aria-labelledby="picker-title">
+        <p class="picker-title" id="picker-title">Prenota una call conoscitiva</p>
+        <fieldset>
+          <legend>Giorno preferito</legend>
+          <div class="chips" id="day-chips"></div>
+        </fieldset>
+        <fieldset>
+          <legend>Fascia oraria</legend>
+          <div class="chips">
+            <label class="chip"><input type="radio" name="slot" value="Mattina" checked /><span>Mattina</span></label>
+            <label class="chip"><input type="radio" name="slot" value="Pomeriggio" /><span>Pomeriggio</span></label>
+          </div>
+        </fieldset>
+        <div class="picker-foot">
+          <small>Preferenza indicativa: l'orario lo confermiamo noi.</small>
+          <button class="btn btn-solid" type="submit">Continua <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></button>
+        </div>
+      </form>
+
+      <a class="scroll-cue" href="#manifesto"><span>Scorri</span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6" /></svg></a>
+    </section>
+
+    <!-- MANIFESTO -->
+    <section class="manifesto" id="manifesto" aria-label="Il nostro approccio">
+      <p class="manifesto-text" data-words>Un brand è luce bianca: c'è tutto, ma non si legge. Noi lo scomponiamo in quattro colori — identità, contenuti, advertising, esperienze digitali — e lo ricomponiamo più nitido, più forte, più tuo.</p>
+    </section>
+
+    <!-- SERVIZI (pinned chapters) -->
+    <section class="services" id="servizi" aria-labelledby="services-title">
+      <div class="services-sticky">
+        <h2 class="visually-hidden" id="services-title">Servizi</h2>
+        <ol class="rail" aria-label="Capitoli servizi">
+          <li><a href="#cap-branding" data-rail="0"><span class="rail-bar"><i></i></span>Branding</a></li>
+          <li><a href="#cap-social" data-rail="1"><span class="rail-bar"><i></i></span>Social &amp; content</a></li>
+          <li><a href="#cap-ads" data-rail="2"><span class="rail-bar"><i></i></span>Ads &amp; performance</a></li>
+          <li><a href="#cap-web" data-rail="3"><span class="rail-bar"><i></i></span>Siti &amp; 3D</a></li>
+        </ol>
+
+        <div class="chapters">
+          <article class="chapter" id="cap-branding" data-chapter="0">
+            <h3 class="chapter-claim"><span class="visually-hidden">Branding: </span>Un segno che si riconosce al primo sguardo.</h3>
+            <p>Partiamo da chi sei e da chi vuoi raggiungere. Poi costruiamo nome, logo, colori e voce come un sistema unico, pronto per ogni schermo e ogni stampa.</p>
+            <ul class="deliver">
+              <li>Strategia di marca</li><li>Naming</li><li>Logo e identità visiva</li><li>Brand book</li><li>Tono di voce</li>
+            </ul>
+          </article>
+          <article class="chapter" id="cap-social" data-chapter="1">
+            <h3 class="chapter-claim"><span class="visually-hidden">Social &amp; content: </span>Contenuti che fanno fermare il pollice.</h3>
+            <p>Piano editoriale, riprese, montaggio e pubblicazione. Reel, caroselli e storie con un'identità precisa, e una community seguita ogni giorno.</p>
+            <ul class="deliver">
+              <li>Piano editoriale</li><li>Reel e video brevi</li><li>Shooting foto e video</li><li>Community management</li><li>Collaborazioni con creator</li>
+            </ul>
+          </article>
+          <article class="chapter" id="cap-ads" data-chapter="2">
+            <h3 class="chapter-claim"><span class="visually-hidden">Ads &amp; performance: </span>Campagne che si misurano, non si sperano.</h3>
+            <p>Obiettivi chiari, creatività testate, budget spostato dove rende. Ogni mese un report leggibile: cosa ha funzionato, cosa cambiamo.</p>
+            <ul class="deliver">
+              <li>Meta e Instagram Ads</li><li>Google Ads</li><li>TikTok Ads</li><li>Lead generation</li><li>Report e ottimizzazione</li>
+            </ul>
+            <p class="note">Le barre nella scena sono dati dimostrativi.</p>
+          </article>
+          <article class="chapter" id="cap-web" data-chapter="3">
+            <h3 class="chapter-claim"><span class="visually-hidden">Siti &amp; 3D: </span>Siti che si muovono come il tuo brand.</h3>
+            <p>Siti vetrina, e-commerce ed esperienze 3D in tempo reale, veloci anche da telefono. Il vetro che stai guardando è renderizzato dal vivo nel tuo browser.</p>
+            <ul class="deliver">
+              <li>Siti vetrina</li><li>E-commerce</li><li>Esperienze 3D e WebGL</li><li>Landing per campagne</li><li>SEO tecnica</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- METODO -->
+    <section class="method solid" id="metodo" aria-labelledby="method-title">
+      <h2 id="method-title">Una regia sola,<br />dall'idea ai risultati.</h2>
+      <ol class="steps">
+        <li>
+          <span class="step-n">01</span>
+          <h3>Ascolto</h3>
+          <p>Una call per capire obiettivi, pubblico e numeri di partenza. Niente moduli infiniti.</p>
+        </li>
+        <li>
+          <span class="step-n">02</span>
+          <h3>Strategia</h3>
+          <p>Un piano scritto: canali, messaggi, budget e cosa misuriamo. Lo approvi prima di partire.</p>
+        </li>
+        <li>
+          <span class="step-n">03</span>
+          <h3>Produzione</h3>
+          <p>Brand, contenuti, campagne e sito nascono nello stesso studio, con lo stesso linguaggio.</p>
+        </li>
+        <li>
+          <span class="step-n">04</span>
+          <h3>Crescita</h3>
+          <p>Leggiamo i dati, togliamo ciò che non rende, spingiamo ciò che funziona. Ogni mese.</p>
+        </li>
+      </ol>
+    </section>
+
+    <!-- PER CHI -->
+    <section class="audience solid" id="per-chi" aria-labelledby="aud-title">
+      <h2 id="aud-title" class="visually-hidden">Per chi lavoriamo</h2>
+      <div class="seg" role="tablist" aria-label="Scegli il tuo profilo">
+        <button role="tab" id="tab-pmi" aria-controls="aud-panel" aria-selected="true" data-aud="pmi">Attività e PMI</button>
+        <button role="tab" id="tab-premium" aria-controls="aud-panel" aria-selected="false" tabindex="-1" data-aud="premium">Brand premium</button>
+        <button role="tab" id="tab-startup" aria-controls="aud-panel" aria-selected="false" tabindex="-1" data-aud="startup">Startup</button>
+      </div>
+      <div class="aud-panel" id="aud-panel" role="tabpanel" aria-labelledby="tab-pmi" aria-live="polite">
+        <p class="aud-lead" data-aud-lead>Hai un'attività che funziona. Ora deve farsi trovare.</p>
+        <p class="aud-body" data-aud-body>Ti diamo un'immagine coerente, un profilo social che lavora per te e campagne locali con un budget sotto controllo. Un solo referente, zero fornitori da coordinare.</p>
+        <ul class="aud-focus" data-aud-focus>
+          <li>Identità e materiali</li><li>Social gestiti</li><li>Campagne locali</li><li>Sito veloce</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- LAVORI -->
+    <section class="works solid" id="lavori" aria-labelledby="works-title">
+      <div class="works-head">
+        <h2 id="works-title">Lavori</h2>
+        <p>I primi case study sono in preparazione. Intanto, tre formati che realizziamo, in versione dimostrativa.</p>
+      </div>
+      <ul class="works-strip">
+        <li class="work">
+          <canvas class="work-cover" data-cover="0" width="800" height="1000" aria-hidden="true"></canvas>
+          <div class="work-meta"><h3>Identità per un ristorante</h3><p>Branding · Social</p><span class="demo-tag">Progetto dimostrativo</span></div>
+        </li>
+        <li class="work">
+          <canvas class="work-cover" data-cover="1" width="800" height="1000" aria-hidden="true"></canvas>
+          <div class="work-meta"><h3>Lancio di un prodotto</h3><p>Ads · Contenuti</p><span class="demo-tag">Progetto dimostrativo</span></div>
+        </li>
+        <li class="work">
+          <canvas class="work-cover" data-cover="2" width="800" height="1000" aria-hidden="true"></canvas>
+          <div class="work-meta"><h3>E-commerce con configuratore 3D</h3><p>Siti &amp; 3D</p><span class="demo-tag">Progetto dimostrativo</span></div>
+        </li>
+      </ul>
+    </section>
+
+    <!-- CONTATTO -->
+    <section class="contact" id="contatto" aria-labelledby="contact-title">
+      <div class="contact-inner">
+        <div class="contact-copy">
+          <h2 id="contact-title">Parliamo del<br />tuo brand.</h2>
+          <p>Raccontaci dove sei e dove vuoi arrivare. Ti richiamiamo per fissare la call nel giorno che preferisci.</p>
+        </div>
+        <form class="contact-form" id="contact-form" novalidate>
+          <div class="row2">
+            <label class="field"><span>Nome</span><input name="nome" autocomplete="name" required /></label>
+            <label class="field"><span>Azienda</span><input name="azienda" autocomplete="organization" /></label>
+          </div>
+          <div class="row2">
+            <label class="field"><span>Email</span><input name="email" type="email" autocomplete="email" required /></label>
+            <label class="field"><span>Telefono <em>(facoltativo)</em></span><input name="telefono" type="tel" autocomplete="tel" /></label>
+          </div>
+          <fieldset class="field">
+            <legend>Di cosa hai bisogno</legend>
+            <div class="chips">
+              <label class="chip"><input type="checkbox" name="servizi" value="Branding" /><span>Branding</span></label>
+              <label class="chip"><input type="checkbox" name="servizi" value="Social & content" /><span>Social &amp; content</span></label>
+              <label class="chip"><input type="checkbox" name="servizi" value="Ads & performance" /><span>Ads &amp; performance</span></label>
+              <label class="chip"><input type="checkbox" name="servizi" value="Siti & 3D" /><span>Siti &amp; 3D</span></label>
+            </div>
+          </fieldset>
+          <label class="field"><span>Giorno e fascia preferiti</span><input name="preferenza" id="pref" placeholder="Es. giovedì pomeriggio" /></label>
+          <label class="field"><span>Messaggio</span><textarea name="messaggio" rows="3" placeholder="Obiettivi, tempi, link al tuo sito o profilo…"></textarea></label>
+          <label class="check"><input type="checkbox" name="privacy" required /><span>Acconsento al trattamento dei dati per essere ricontattato.</span></label>
+          <p class="form-error" role="alert" hidden></p>
+          <button class="btn btn-solid btn-lg" type="submit">Prenota la call <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></button>
+          <div class="form-done" role="status" hidden></div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer solid">
+    <p class="footer-word" aria-hidden="true">Holys Creator</p>
+    <div class="footer-row">
+      <p>© 2026 Holys Creator · Studio di marketing</p>
+      <ul>
+        <li><a href="#servizi">Servizi</a></li>
+        <li><a href="#metodo">Metodo</a></li>
+        <li><a href="#contatto">Contatti</a></li>
+      </ul>
+      <p class="footer-note">Contenuti e progetti in questa pagina sono dimostrativi.</p>
+    </div>
+  </footer>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
