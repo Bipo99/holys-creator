@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { HOLYS_LOGO } from './holys-logo-data.js';
 
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const smooth = (a, b, v) => {
@@ -14,21 +15,35 @@ export const H_OUTLINE = [
   [0.8, 1], [0.3, 1], [0.3, 0.3], [-0.3, 0.14], [-0.3, 1], [-0.8, 1],
 ];
 
-function makeHGeometry() {
-  const shape = new THREE.Shape();
-  H_OUTLINE.forEach(([x, y], i) => (i ? shape.lineTo(x, y) : shape.moveTo(x, y)));
-  shape.closePath();
-  const geo = new THREE.ExtrudeGeometry(shape, {
-    depth: 0.46,
-    bevelEnabled: true,
-    bevelThickness: 0.12,
-    bevelSize: 0.085,
-    bevelSegments: 8,
-    curveSegments: 1,
-  });
-  geo.center();
-  geo.computeVertexNormals();
-  return geo;
+/* The Holys badge in glass: frame, corner block, two panels and lettering, each extruded at its own depth. */
+export const LOGO_SCALE = 0.005; // logo px -> scene units (about 3.65 wide, 1.27 tall)
+function makeLogo(glass) {
+  const v = ([x, y]) => new THREE.Vector2(x, y);
+  const shape = (s) => {
+    const sh = new THREE.Shape(s.o.map(v));
+    s.h.forEach((h) => sh.holes.push(new THREE.Path(h.map(v))));
+    return sh;
+  };
+  const mat = (o) => Object.assign(glass.clone(), o);
+  const parts = [
+    // [outlines, material, depth, bevelThickness, bevelSize, wire]
+    [HOLYS_LOGO.gray, mat({ thickness: 0.7 }), 46, 10, 2.2, true],
+    [HOLYS_LOGO.block, mat({ color: new THREE.Color(0xe4f4ff), attenuationColor: new THREE.Color(0x3d8fbf), attenuationDistance: 0.55, thickness: 0.8 }), 46, 10, 2.2, true],
+    [HOLYS_LOGO.frame, mat({ thickness: 0.4 }), 30, 6, 1.4, true],
+    [HOLYS_LOGO.text, mat({ thickness: 0.15, roughness: 0.08 }), 9, 1.6, 0.35, false],
+  ];
+  const group = new THREE.Group();
+  const wired = [];
+  for (const [list, m, depth, bevelThickness, bevelSize, wire] of parts) {
+    const g = new THREE.ExtrudeGeometry(list.map(shape), { depth, bevelEnabled: true, bevelThickness, bevelSize, bevelSegments: 8, curveSegments: 4 });
+    g.translate(0, 0, -depth / 2);
+    g.scale(LOGO_SCALE, LOGO_SCALE, LOGO_SCALE);
+    g.computeVertexNormals();
+    const mesh = new THREE.Mesh(g, m);
+    group.add(mesh);
+    if (wire) wired.push(mesh);
+  }
+  return { group, wired };
 }
 
 function wordmarkTexture(lines, color, maxAniso, w = 2048, h = 1024) {
@@ -185,8 +200,7 @@ export function createScene(canvas, { reduced }) {
   halo.position.z = -3.4;
   scene.add(halo);
 
-  /* Glass H */
-  const hGeo = makeHGeometry();
+  /* Glass Holys logo (replaces the H monogram) */
   const glass = new THREE.MeshPhysicalMaterial({
     color: 0xf2fbff,
     metalness: 0,
@@ -204,17 +218,19 @@ export function createScene(canvas, { reduced }) {
   });
   const hRoot = new THREE.Group();
   scene.add(hRoot);
-  const hMesh = new THREE.Mesh(hGeo, glass);
+  const { group: hMesh, wired } = makeLogo(glass);
   hRoot.add(hMesh);
 
   // Wireframe skin (chapter: Siti & 3D)
   const wireMat = new THREE.LineBasicMaterial({ color: 0x8fe3ff, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false });
-  const edges = new THREE.EdgesGeometry(hGeo, 20);
   // stacked offsets fake a thicker luminous line (WebGL lines are 1px)
-  [1.004, 1.012, 1.02, 0.996].forEach((k) => {
-    const w = new THREE.LineSegments(edges, wireMat);
-    w.scale.setScalar(k);
-    hMesh.add(w);
+  wired.forEach((mesh) => {
+    const edges = new THREE.EdgesGeometry(mesh.geometry, 20);
+    [1.004, 1.012, 1.02, 0.996].forEach((k) => {
+      const w = new THREE.LineSegments(edges, wireMat);
+      w.scale.setScalar(k);
+      mesh.add(w);
+    });
   });
 
   /* Chapter companions */
@@ -356,19 +372,19 @@ export function createScene(canvas, { reduced }) {
     let tx = 0, ty = narrow ? -0.15 : -0.05, tz = -1.4, tsc = 0.7;
     // hero
     tx = THREE.MathUtils.lerp(tx, 0, wHero);
-    ty = THREE.MathUtils.lerp(ty, narrow ? 0.05 : -0.05, wHero);
+    ty = THREE.MathUtils.lerp(ty, narrow ? 0.35 : 0.3, wHero);
     tz = THREE.MathUtils.lerp(tz, 0, wHero);
-    tsc = THREE.MathUtils.lerp(tsc, narrow ? 0.62 : 0.92, wHero);
+    tsc = THREE.MathUtils.lerp(tsc, narrow ? 0.5 : 0.92, wHero);
     // services
-    const svx = narrow ? 0 : 1.75, svy = narrow ? 0.95 : 0.05, svs = narrow ? 0.48 : 0.72;
+    const svx = narrow ? 0 : 1.55, svy = narrow ? 0.95 : 0.05, svs = narrow ? 0.42 : 0.72;
     tx = THREE.MathUtils.lerp(tx, svx, svcIn);
     ty = THREE.MathUtils.lerp(ty, svy, svcIn);
     tz = THREE.MathUtils.lerp(tz, 0, svcIn);
     tsc = THREE.MathUtils.lerp(tsc, svs, svcIn);
     // contact
-    tx = THREE.MathUtils.lerp(tx, narrow ? 0 : -1.9, contact);
-    ty = THREE.MathUtils.lerp(ty, narrow ? 1.25 : 0, contact);
-    tsc = THREE.MathUtils.lerp(tsc, narrow ? 0.4 : 0.8, contact);
+    tx = THREE.MathUtils.lerp(tx, narrow ? 0 : -1.75, contact);
+    ty = THREE.MathUtils.lerp(ty, narrow ? 1.25 : 0.55, contact);
+    tsc = THREE.MathUtils.lerp(tsc, narrow ? 0.36 : 0.66, contact);
 
     const c = svc * 4; // chapter float 0..4
     const bump = (k) => svcIn * smooth(k - 0.05, k + 0.25, c) * (1 - smooth(k + 0.8, k + 1.05, c));
