@@ -79,7 +79,7 @@ export function mountPost(root, { api, session, navigate, id }) {
           ${role === 'staff' ? `<p class="kicker">${esc(post.client?.name ?? '')}</p>` : ''}
           <h1>${esc(post.title)}</h1>
           <p class="meta">${esc(channelLabel(post.channel))} · ${esc(post.format)}${post.due_date ? ` · uscita prevista ${shortDate(post.due_date)}` : ''}</p>
-          <p class="stage-line"><span class="stage-pill">${esc(stageLabel(post.stage))}</span>${post.changes_requested ? '<span class="tag tag-mod">Modifiche richieste</span>' : ''}</p>
+          <p class="stage-line"><span class="stage-pill st-${esc(post.stage)}">${esc(stageLabel(post.stage))}</span>${post.changes_requested ? '<span class="tag tag-mod">Modifiche richieste</span>' : ''}</p>
           ${state.notice ? `<p class="notice" role="status">${esc(state.notice)}</p>` : ''}
           ${version?.caption ? `<p class="caption">${esc(version.caption)}</p>` : ''}
           ${decision}

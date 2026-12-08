@@ -38,7 +38,7 @@ export function renderBoard(root, { posts, role, onOpen, emptyText }) {
 export function mountBoard(root, { api, session, navigate }) {
   const role = session.profile.role;
   let clientFilter = sessionStorage.getItem('hc-area-filter') || '';
-  let view = sessionStorage.getItem('hc-area-view') === 'cal' ? 'cal' : 'board';
+  let view = sessionStorage.getItem('hc-area-view') === 'board' ? 'board' : 'cal';
   const now = todayIso();
   let ym = { year: Number(now.slice(0, 4)), month: Number(now.slice(5, 7)) };
   let lastPosts = [];

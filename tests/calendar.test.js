@@ -61,3 +61,15 @@ test('il cliente vede evidenziati i post da approvare', () => {
   expect(root.querySelector('[data-id="a"]').classList.contains('needs-ok')).toBe(true);
   expect(root.querySelector('[data-id="b"]').classList.contains('needs-ok')).toBe(false);
 });
+test('legenda con le sette fasi e colore della fase su ogni post', () => {
+  const root = mount();
+  const items = [...root.querySelectorAll('.cal-legend li')];
+  expect(items.map((li) => li.textContent.trim())).toEqual(['Brief', 'In lavorazione', 'Bozza pronta', 'In revisione', 'Approvato', 'Programmato', 'Pubblicato']);
+  expect(items[0].querySelector('.st-brief')).not.toBeNull();
+  expect(root.querySelector('[data-id="b"]').classList.contains('st-in_lavorazione')).toBe(true);
+});
+test('i post con modifiche richieste hanno il segnale', () => {
+  const root = mount();
+  expect(root.querySelector('[data-id="b"]').classList.contains('has-changes')).toBe(true);
+  expect(root.querySelector('[data-id="b"]').getAttribute('aria-label')).toContain('modifiche richieste');
+});

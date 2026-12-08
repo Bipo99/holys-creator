@@ -1,4 +1,4 @@
-import { stageLabel, canClientDecide } from '../stages.js';
+import { STAGES, stageLabel, canClientDecide } from '../stages.js';
 import { esc, channelLabel } from '../format.js';
 
 const MONTHS = ['Gennaio', 'Febbraio', 'Marzo', 'Aprile', 'Maggio', 'Giugno', 'Luglio', 'Agosto', 'Settembre', 'Ottobre', 'Novembre', 'Dicembre'];
@@ -31,10 +31,11 @@ export const todayIso = () => { const d = new Date(); return `${d.getFullYear()}
 
 function chip(p, role) {
   const ok = canClientDecide(p);
-  const label = `${p.title}, ${channelLabel(p.channel)}, ${stageLabel(p.stage)}${ok ? (role === 'client' ? ', da approvare' : ', in attesa del cliente') : ''}`;
-  return `<button type="button" class="cal-post st-${esc(p.stage)}${ok ? ' needs-ok' : ''}" data-id="${esc(p.id)}" aria-label="${esc(label)}" title="${esc(label)}">
+  const label = `${p.title}, ${channelLabel(p.channel)}, ${stageLabel(p.stage)}${ok ? (role === 'client' ? ', da approvare' : ', in attesa del cliente') : ''}${p.changes_requested ? ', modifiche richieste' : ''}`;
+  return `<button type="button" class="cal-post st-${esc(p.stage)}${ok ? ' needs-ok' : ''}${p.changes_requested ? ' has-changes' : ''}" data-id="${esc(p.id)}" aria-label="${esc(label)}" title="${esc(label)}">
     ${role === 'staff' && p.client ? `<span class="cal-client">${esc(p.client.name)}</span>` : ''}
     <span class="cal-post-t">${esc(p.title)}</span>
+    <span class="cal-post-s">${esc(stageLabel(p.stage))}</span>
   </button>`;
 }
 
@@ -62,6 +63,7 @@ export function renderCalendar(root, { posts, role, year, month, today = todayIs
       <button type="button" class="icon-btn cal-nav" data-step="-1" aria-label="Mese precedente">‹</button>
       <h2 class="cal-title">${MONTHS[month - 1]} ${year}</h2>
       <button type="button" class="icon-btn cal-nav" data-step="1" aria-label="Mese successivo">›</button>
+      <ul class="cal-legend" aria-label="Colori delle fasi">${STAGES.map((s) => `<li><i class="st-${s.id}" aria-hidden="true"></i>${esc(s.label)}</li>`).join('')}</ul>
     </div>
     <div class="cal-grid" role="list">
       ${WEEKDAYS.map((w) => `<span class="cal-wh" aria-hidden="true">${w}</span>`).join('')}
