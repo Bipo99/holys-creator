@@ -1,5 +1,6 @@
 import { STAGES, groupByStage, awaitingApproval, canClientDecide } from '../stages.js';
 import { esc, channelLabel, shortDate, plural } from '../format.js';
+import { renderCalendar, todayIso } from './calendar.js';
 
 function card(p, role) {
   const tags = [
@@ -37,6 +38,10 @@ export function renderBoard(root, { posts, role, onOpen, emptyText }) {
 export function mountBoard(root, { api, session, navigate }) {
   const role = session.profile.role;
   let clientFilter = sessionStorage.getItem('hc-area-filter') || '';
+  let view = sessionStorage.getItem('hc-area-view') === 'cal' ? 'cal' : 'board';
+  const now = todayIso();
+  let ym = { year: Number(now.slice(0, 4)), month: Number(now.slice(5, 7)) };
+  let lastPosts = [];
   let alive = true;
   const shell = document.createElement('div');
   root.replaceChildren(shell);
@@ -53,13 +58,29 @@ export function mountBoard(root, { api, session, navigate }) {
         <select id="cf" class="select"><option value="">Tutti i clienti</option>${clients.map((c) => `<option value="${esc(c.id)}"${c.id === clientFilter ? ' selected' : ''}>${esc(c.name)}</option>`).join('')}</select>
         <a class="btn btn-solid" href="#/nuovo">Nuovo post</a>
       </div>` : '';
+      lastPosts = posts;
+      const toggle = `<div class="view-toggle" role="group" aria-label="Vista">
+        <button type="button" data-view="board" aria-pressed="${view === 'board'}">Bacheca</button>
+        <button type="button" data-view="cal" aria-pressed="${view === 'cal'}">Calendario</button>
+      </div>`;
       const area = document.createElement('div');
-      renderBoard(area, {
-        posts, role, onOpen: (id) => navigate(`#/post/${id}`),
-        emptyText: role === 'staff' && !clients.length ? 'Nessun cliente ancora. Crea il primo da Clienti.' : undefined,
-      });
-      shell.innerHTML = `<header class="page-head"><h1>${role === 'staff' ? 'Tutti i post' : 'I tuoi contenuti'}</h1>${bar}</header>`;
+      const emptyText = role === 'staff' && !clients.length ? 'Nessun cliente ancora. Crea il primo da Clienti.' : undefined;
+      const draw = () => {
+        if (view === 'cal') {
+          renderCalendar(area, { posts: lastPosts, role, ...ym, onOpen: (id) => navigate(`#/post/${id}`), onMonth: (next) => { ym = next; draw(); } });
+        } else {
+          renderBoard(area, { posts: lastPosts, role, onOpen: (id) => navigate(`#/post/${id}`), emptyText });
+        }
+      };
+      draw();
+      shell.innerHTML = `<header class="page-head"><h1>${role === 'staff' ? 'Tutti i post' : 'I tuoi contenuti'}</h1><div class="head-tools">${toggle}${bar}</div></header>`;
       shell.append(area);
+      shell.querySelectorAll('[data-view]').forEach((b) => b.addEventListener('click', () => {
+        view = b.dataset.view;
+        sessionStorage.setItem('hc-area-view', view);
+        shell.querySelectorAll('[data-view]').forEach((x) => x.setAttribute('aria-pressed', String(x.dataset.view === view)));
+        draw();
+      }));
       shell.querySelector('#cf')?.addEventListener('change', (e) => {
         clientFilter = e.target.value;
         sessionStorage.setItem('hc-area-filter', clientFilter);
