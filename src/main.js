@@ -98,20 +98,20 @@ function drawCover(cv, k) {
   const g = cv.getContext('2d');
   const W = cv.width, H = cv.height;
   // monochrome frost still: flat ice ground, one cold key light, fine frost lines
-  g.fillStyle = '#081016';
+  g.fillStyle = '#0a0a0a';
   g.fillRect(0, 0, W, H);
   const lx = [W * 0.7, W * 0.3, W * 0.5][k], ly = [H * 0.3, H * 0.25, H * 0.35][k];
   const rg = g.createRadialGradient(lx, ly, 0, lx, ly, W * 0.75);
-  rg.addColorStop(0, 'rgba(158,195,211,0.28)');
-  rg.addColorStop(1, 'rgba(158,195,211,0)');
+  rg.addColorStop(0, 'rgba(184, 184, 176,0.28)');
+  rg.addColorStop(1, 'rgba(184, 184, 176,0)');
   g.fillStyle = rg;
   g.fillRect(0, 0, W, H);
-  g.fillStyle = 'rgba(234,244,248,0.035)';
+  g.fillStyle = 'rgba(245, 245, 240,0.035)';
   for (let y = 0; y < H; y += 6) g.fillRect(0, y, W, 1);
   g.globalCompositeOperation = 'source-over';
-  g.strokeStyle = 'rgba(234,244,248,0.5)';
+  g.strokeStyle = 'rgba(245, 245, 240,0.5)';
   g.lineWidth = 2;
-  g.fillStyle = 'rgba(234,244,248,0.92)';
+  g.fillStyle = 'rgba(245, 245, 240,0.92)';
   if (k === 0) {
     // menu card + monogram construction
     g.beginPath(); g.arc(W / 2, H * 0.42, 190, 0, Math.PI * 2); g.stroke();
@@ -122,22 +122,22 @@ function drawCover(cv, k) {
     g.font = '600 34px "Archivo Variable"';
     g.fillText('OSTERIA DEL GHIACCIO', W / 2, H * 0.78);
     g.font = '400 22px "JetBrains Mono"';
-    g.fillStyle = 'rgba(158,195,211,0.9)';
+    g.fillStyle = 'rgba(184, 184, 176,0.9)';
     g.fillText('MENU · STAGIONE INVERNALE', W / 2, H * 0.83);
   } else if (k === 1) {
     // product bottle silhouette + ad frames
     for (let i = 0; i < 3; i++) {
-      g.strokeStyle = `rgba(234,244,248,${0.25 + i * 0.2})`;
+      g.strokeStyle = `rgba(245, 245, 240,${0.25 + i * 0.2})`;
       g.beginPath(); g.roundRect(120 + i * 70, 160 + i * 60, 420, 560, 28); g.stroke();
     }
-    g.fillStyle = 'rgba(234,244,248,0.9)';
+    g.fillStyle = 'rgba(245, 245, 240,0.9)';
     g.beginPath(); g.roundRect(370, 330, 120, 340, 40); g.fill();
     g.fillRect(405, 270, 50, 70);
     g.font = '800 64px "Archivo Variable"';
     g.textAlign = 'left';
     g.fillText('Nuovo.', 80, H - 120);
     g.font = '400 22px "JetBrains Mono"';
-    g.fillStyle = 'rgba(158,195,211,0.9)';
+    g.fillStyle = 'rgba(184, 184, 176,0.9)';
     g.fillText('CAMPAGNA 9:16 · 1:1 · 4:5', 80, H - 76);
   } else {
     // 3D configurator wireframe cube
@@ -152,10 +152,10 @@ function drawCover(cv, k) {
       g.beginPath(); g.moveTo(...P[i]); g.lineTo(...P[j]); g.stroke();
     });
     [1, 0.7, 0.45, 0.2].forEach((a, i) => {
-      g.fillStyle = `rgba(234,244,248,${a})`; g.beginPath(); g.arc(W / 2 - 120 + i * 80, H * 0.8, 22, 0, Math.PI * 2); g.fill();
+      g.fillStyle = `rgba(245, 245, 240,${a})`; g.beginPath(); g.arc(W / 2 - 120 + i * 80, H * 0.8, 22, 0, Math.PI * 2); g.fill();
     });
     g.font = '400 22px "JetBrains Mono"';
-    g.fillStyle = 'rgba(158,195,211,0.9)';
+    g.fillStyle = 'rgba(184, 184, 176,0.9)';
     g.textAlign = 'center';
     g.fillText('SCEGLI LA FINITURA', W / 2, H * 0.89);
   }

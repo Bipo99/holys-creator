@@ -28,7 +28,7 @@ function makeLogo(glass) {
   const parts = [
     // [outlines, material, depth, bevelThickness, bevelSize, wire]
     [HOLYS_LOGO.gray, mat({ thickness: 0.7 }), 46, 10, 2.2, true],
-    [HOLYS_LOGO.block, mat({ color: new THREE.Color(0xe4f4ff), attenuationColor: new THREE.Color(0x3d8fbf), attenuationDistance: 0.55, thickness: 0.8 }), 46, 10, 2.2, true],
+    [HOLYS_LOGO.block, mat({ color: new THREE.Color(0xfff7c4), attenuationColor: new THREE.Color(0xf6e824), attenuationDistance: 0.55, thickness: 0.8 }), 46, 10, 2.2, true],
     [HOLYS_LOGO.frame, mat({ thickness: 0.4 }), 30, 6, 1.4, true],
     [HOLYS_LOGO.text, mat({ thickness: 0.15, roughness: 0.08 }), 9, 1.6, 0.35, false],
   ];
@@ -81,17 +81,17 @@ function postTexture(i) {
   const r = 22;
   g.beginPath();
   g.roundRect(4, 4, c.width - 8, c.height - 8, r);
-  g.fillStyle = '#0d1a22';
+  g.fillStyle = '#121212';
   g.fill();
   g.lineWidth = 3;
-  g.strokeStyle = 'rgba(190,225,240,0.55)';
+  g.strokeStyle = 'rgba(250, 240, 190,0.55)';
   g.stroke();
   g.save();
   g.clip();
   // media block: frost shapes, different composition per post
-  const hues = [198, 205, 190, 212, 186, 200, 194];
+  const hues = [52, 48, 56, 45, 54, 50, 47];
   const h = hues[i % hues.length];
-  g.fillStyle = `hsl(${h} 38% 18%)`;
+  g.fillStyle = `hsl(${h} 22% 12%)`;
   g.fillRect(4, 60, c.width - 8, 300);
   for (let k = 0; k < 5; k++) {
     g.beginPath();
@@ -99,25 +99,25 @@ function postTexture(i) {
     const cy = 100 + ((i * 37 + k * 59) % 230);
     const rad = 18 + ((i * 13 + k * 29) % 70);
     g.arc(cx, cy, rad, 0, Math.PI * 2);
-    g.fillStyle = `hsla(${h + k * 6} 60% ${55 + k * 7}% / ${0.25 + k * 0.1})`;
+    g.fillStyle = `hsla(${h + k * 2} 88% ${50 + k * 6}% / ${0.25 + k * 0.1})`;
     g.fill();
   }
   g.restore();
-  g.fillStyle = 'rgba(234,244,248,0.9)';
+  g.fillStyle = 'rgba(245, 245, 240,0.9)';
   g.beginPath();
   g.arc(30, 32, 12, 0, Math.PI * 2);
   g.fill();
   g.fillRect(52, 24, 90, 8);
-  g.fillStyle = 'rgba(158,195,211,0.6)';
+  g.fillStyle = 'rgba(184, 184, 176,0.6)';
   g.fillRect(52, 36, 56, 6);
-  g.fillStyle = 'rgba(234,244,248,0.85)';
+  g.fillStyle = 'rgba(245, 245, 240,0.85)';
   g.fillRect(20, 384, 200, 10);
-  g.fillStyle = 'rgba(158,195,211,0.55)';
+  g.fillStyle = 'rgba(184, 184, 176,0.55)';
   g.fillRect(20, 404, 160, 8);
   g.fillRect(20, 420, 120, 8);
   // play triangle on reels
   if (i % 2 === 0) {
-    g.fillStyle = 'rgba(234,244,248,0.9)';
+    g.fillStyle = 'rgba(245, 245, 240,0.9)';
     g.beginPath();
     g.moveTo(120, 190);
     g.lineTo(160, 212);
@@ -134,13 +134,13 @@ export function createScene(canvas, { reduced }) {
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: false, powerPreference: 'high-performance' });
   const mobile = matchMedia('(max-width: 760px)').matches;
   renderer.setPixelRatio(Math.min(devicePixelRatio, mobile ? 1.5 : 1.75));
-  renderer.setClearColor(0x04070a, 1);
+  renderer.setClearColor(0x050505, 1);
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.05;
   renderer.outputColorSpace = THREE.SRGBColorSpace;
 
   const scene = new THREE.Scene();
-  scene.background = new THREE.Color(0x04070a);
+  scene.background = new THREE.Color(0x050505);
   const pmrem = new THREE.PMREMGenerator(renderer);
   scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.03).texture;
   scene.environmentIntensity = 0.9;
@@ -149,17 +149,17 @@ export function createScene(canvas, { reduced }) {
   camera.position.set(0, 0, 6.2);
 
   // Light accents so the glass catches cold highlights
-  const key = new THREE.DirectionalLight(0xdff4ff, 2.2);
+  const key = new THREE.DirectionalLight(0xfffaf0, 2.2);
   key.position.set(3, 4, 5);
   scene.add(key);
-  const rim = new THREE.DirectionalLight(0x7fc8ff, 2.5);
+  const rim = new THREE.DirectionalLight(0xf6e824, 2.5);
   rim.position.set(-4, -1, -3);
   scene.add(rim);
 
   /* Wordmark behind the glass: the transmission pass refracts it */
   const maxAniso = renderer.capabilities.getMaxAnisotropy();
-  const texRow = wordmarkTexture(['HOLYS CREATOR'], '#eaf4f8', maxAniso, 4096, 1024);
-  const texStack = wordmarkTexture(['HOLYS', 'CREATOR'], '#eaf4f8', maxAniso);
+  const texRow = wordmarkTexture(['HOLYS CREATOR'], '#f5f5f0', maxAniso, 4096, 1024);
+  const texStack = wordmarkTexture(['HOLYS', 'CREATOR'], '#f5f5f0', maxAniso);
   const wordMat = new THREE.MeshBasicMaterial({
     map: texRow,
     toneMapped: false,
@@ -175,20 +175,20 @@ export function createScene(canvas, { reduced }) {
   {
     const g = haloCanvas.getContext('2d');
     const rg = g.createRadialGradient(256, 256, 0, 256, 256, 256);
-    rg.addColorStop(0, '#8fd2ec');
-    rg.addColorStop(0.18, '#3f8cad');
-    rg.addColorStop(0.45, '#123447');
-    rg.addColorStop(0.75, '#071118');
-    rg.addColorStop(1, '#04070a');
+    rg.addColorStop(0, '#f6e824');
+    rg.addColorStop(0.18, '#9c8a0c');
+    rg.addColorStop(0.45, '#2a2504');
+    rg.addColorStop(0.75, '#0a0904');
+    rg.addColorStop(1, '#050505');
     g.fillStyle = rg;
     g.fillRect(0, 0, 512, 512);
     // thin light bars: studio strip lights reflected in the ice
     g.globalCompositeOperation = 'lighter';
     [[150, 0.5], [330, 0.35]].forEach(([x, a]) => {
       const lg = g.createLinearGradient(0, 60, 0, 452);
-      lg.addColorStop(0, 'rgba(234,244,248,0)');
-      lg.addColorStop(0.5, `rgba(234,244,248,${a})`);
-      lg.addColorStop(1, 'rgba(234,244,248,0)');
+      lg.addColorStop(0, 'rgba(245, 245, 240,0)');
+      lg.addColorStop(0.5, `rgba(245, 245, 240,${a})`);
+      lg.addColorStop(1, 'rgba(245, 245, 240,0)');
       g.fillStyle = lg;
       g.fillRect(x, 60, 10, 392);
     });
@@ -202,14 +202,14 @@ export function createScene(canvas, { reduced }) {
 
   /* Glass Holys logo (replaces the H monogram) */
   const glass = new THREE.MeshPhysicalMaterial({
-    color: 0xf2fbff,
+    color: 0xffffff,
     metalness: 0,
     roughness: 0.04,
     transmission: 1,
     thickness: 1.35,
     ior: 1.52,
     dispersion: 6,
-    attenuationColor: new THREE.Color(0xa6dcf2),
+    attenuationColor: new THREE.Color(0xf4eed2),
     attenuationDistance: 2.2,
     clearcoat: 1,
     clearcoatRoughness: 0.03,
@@ -222,7 +222,7 @@ export function createScene(canvas, { reduced }) {
   hRoot.add(hMesh);
 
   // Wireframe skin (chapter: Siti & 3D)
-  const wireMat = new THREE.LineBasicMaterial({ color: 0x8fe3ff, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false });
+  const wireMat = new THREE.LineBasicMaterial({ color: 0xf6e824, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false });
   // stacked offsets fake a thicker luminous line (WebGL lines are 1px)
   wired.forEach((mesh) => {
     const edges = new THREE.EdgesGeometry(mesh.geometry, 20);
@@ -234,7 +234,7 @@ export function createScene(canvas, { reduced }) {
   });
 
   /* Chapter companions */
-  const lineMat = (o = 0) => new THREE.LineBasicMaterial({ color: 0x9ec3d3, transparent: true, opacity: o, depthWrite: false });
+  const lineMat = (o = 0) => new THREE.LineBasicMaterial({ color: 0xb8b8b0, transparent: true, opacity: o, depthWrite: false });
 
   // 0 · Branding: construction geometry
   const grid = new THREE.Group();
@@ -279,16 +279,16 @@ export function createScene(canvas, { reduced }) {
   // 2 · Ads: ice bars rising
   const BARS = 15;
   const barMat = new THREE.MeshPhysicalMaterial({
-    color: 0xe2f5ff,
+    color: 0xfffbe6,
     roughness: 0.14,
     metalness: 0,
     transmission: 1,
     thickness: 0.35,
     ior: 1.31,
-    attenuationColor: new THREE.Color(0x9fd8ee),
+    attenuationColor: new THREE.Color(0xf6e07a),
     attenuationDistance: 2.5,
     clearcoat: 1,
-    emissive: new THREE.Color(0x2a6f8c),
+    emissive: new THREE.Color(0x8a7a10),
     emissiveIntensity: 0.55,
   });
   const bars = new THREE.InstancedMesh(new THREE.BoxGeometry(0.16, 1, 0.16), barMat, BARS);
@@ -297,7 +297,7 @@ export function createScene(canvas, { reduced }) {
   const dummy = new THREE.Object3D();
 
   // 3 · Siti & 3D: floor grid
-  const floor = new THREE.GridHelper(14, 28, 0x8fe3ff, 0x2a4655);
+  const floor = new THREE.GridHelper(14, 28, 0xf6e824, 0x3a3a35);
   floor.material.transparent = true;
   floor.material.opacity = 0;
   floor.material.depthWrite = false;
@@ -316,7 +316,7 @@ export function createScene(canvas, { reduced }) {
   pGeo.setAttribute('position', new THREE.BufferAttribute(pPos, 3));
   const flakes = new THREE.Points(
     pGeo,
-    new THREE.PointsMaterial({ color: 0xcfe9f4, size: 0.022, transparent: true, opacity: 0.55, depthWrite: false, sizeAttenuation: true }),
+    new THREE.PointsMaterial({ color: 0xf3e9a6, size: 0.022, transparent: true, opacity: 0.55, depthWrite: false, sizeAttenuation: true }),
   );
   scene.add(flakes);
 
